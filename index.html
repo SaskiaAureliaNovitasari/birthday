@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Level Up! 🎉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #e8d5f2 50%, #d4e4f7 100%);
+            color: #5a4f63;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+        
+        body.dark-mode {
+            background: linear-gradient(135deg, #2d1b3d 0%, #1a1428 50%, #0f1419 100%);
+            color: #e8d5f2;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: #d4679f;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #8b7b94;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .dark-mode .hero h1 {
+            color: #ff9ec7;
+        }
+        
+        .dark-mode .hero p {
+            color: #c7b3d4;
+        }
+        
+        /* Balloons Animation */
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            background: linear-gradient(145deg, #ffb3d9, #ff80bf);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .balloon:hover {
+            transform: scale(1.1);
+        }
+        
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            width: 2px;
+            height: 30px;
+            background: #d4679f;
+        }
+        
+        .balloon:nth-child(1) { left: 10%; animation-delay: 0s; background: linear-gradient(145deg, #ffd4e5, #ffb3d9); }
+        .balloon:nth-child(2) { left: 30%; animation-delay: 1s; background: linear-gradient(145deg, #d4b5ff, #b48fff); }
+        .balloon:nth-child(3) { left: 50%; animation-delay: 2s; background: linear-gradient(145deg, #b5e5ff, #8fd4ff); }
+        .balloon:nth-child(4) { left: 70%; animation-delay: 1.5s; background: linear-gradient(145deg, #ffe5b5, #ffd48f); }
+        .balloon:nth-child(5) { left: 90%; animation-delay: 0.5s; background: linear-gradient(145deg, #c4f5d4, #9fe5b8); }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh); }
+            50% { transform: translateY(-20vh); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Button */
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #ff9ec7 0%, #d4679f 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 103, 159, 0.3);
+            font-weight: 600;
+            animation: bounce 2s ease infinite;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 103, 159, 0.5);
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Section */
+        .section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: #d4679f;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .dark-mode .section h2 {
+            color: #ff9ec7;
+        }
+        
+        /* Gift Boxes */
+        .gift-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(145deg, #ffb3d9, #ff80bf);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 103, 159, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gift-box:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 103, 159, 0.5);
+        }
+        
+        .gift-box::before {
+            content: '🎁';
+            font-size: 4rem;
+            animation: giftBounce 1s ease infinite;
+        }
+        
+        @keyframes giftBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .gift-box span {
+            margin-top: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.5s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dark-mode .modal-content {
+            background: #2d1b3d;
+            color: #e8d5f2;
+        }
+        
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #d4679f;
+            transition: transform 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+        
+        .modal-content p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff9ec7;
+            position: absolute;
+            animation: confettiFall 3s linear;
+        }
+        
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Cake Section */
+        .cake-container {
+            text-align: center;
+        }
+        
+        .cake {
+            font-size: 10rem;
+            margin: 40px 0;
+            animation: cakeFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes cakeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .candles {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+        
+        .candles.blown {
+            opacity: 0.3;
+            filter: grayscale(100%);
+            transition: all 0.5s ease;
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 40px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            aspect-ratio: 1;
+            background: #f0e6f5;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(212, 103, 159, 0.9);
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* Letter */
+        .letter {
+            background: linear-gradient(145deg, #fff5fa, #ffe9f5);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            box-shadow: 0 10px 40px rgba(212, 103, 159, 0.2);
+            line-height: 1.9;
+            font-size: 1rem;
+            text-align: left;
+        }
+        
+        .dark-mode .letter {
+            background: linear-gradient(145deg, #3d2b4d, #2d1b3d);
+        }
+        
+        /* Toggle */
+        .toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .toggle {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            color: #8b7b94;
+            font-style: italic;
+        }
+        
+        .dark-mode footer {
+            color: #c7b3d4;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .gift-container {
+                gap: 20px;
+            }
+            
+            .gift-box {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .gift-box::before {
+                font-size: 3rem;
+            }
+            
+            .modal-content {
+                padding: 30px;
+            }
+            
+            .letter {
+                padding: 25px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+  <audio id="bgMusic" preload="auto">
+    <source src="music/music.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="toggle-container">
+        <div class="toggle" onclick="toggleDarkMode()">🌙</div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        
+        <h1>Happy Level Up, My Favorite Person 🎉</h1>
+        <p>This little website is just for you.</p>
+        <button class="btn" onclick="scrollToSurprise()">Tap for the surprise 🎁</button>
+    </section>
+
+    <!-- Surprise Section -->
+    <section class="section" id="surprise">
+        <div class="container">
+            <h2>Your Surprises Await 💝</h2>
+            <div class="gift-container">
+                <div class="gift-box" onclick="openGift(1)">
+                    <span>Gift 1</span>
+                </div>
+                <div class="gift-box" onclick="openGift(2)">
+                    <span>Gift 2</span>
+                </div>
+                <div class="gift-box" onclick="openGift(3)">
+                    <span>Gift 3</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cake Section -->
+    <section class="section" id="cake">
+        <div class="container cake-container">
+            <h2>Make a Wish! 🎂</h2>
+            <div class="candles" id="candles">🕯️🕯️🕯️</div>
+            <div class="cake">🎂</div>
+            <button class="btn" onclick="blowCandle()">Blow the candle 💨</button>
+            <p id="countdown" style="font-size: 3rem; margin-top: 20px; color: #d4679f; font-weight: bold;"></p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <h2>Us, Then & Now 📸</h2>
+            <div class="gallery">
+                <div class="gallery-item" onclick="openPhotoStory(1)">
+  <img src="Images/foto1.jpeg" alt="">
+  <div class="gallery-caption">Foto SMP - "Where it all began"</div>
+</div>
+
+<div class="gallery-item" onclick="openPhotoStory(2)">
+  <img src="Images/foto2.jpeg" alt="">
+  <div class="gallery-caption">"Still my safe place."</div>
+</div>
+
+<div class="gallery-item" onclick="openPhotoStory(3)">
+  <img src="Images/foto3.jpeg" alt="">
+  <div class="gallery-caption">"Distance didn't change us."</div>
+</div>
+
+<div class="gallery-item" onclick="openPhotoStory(4)">
+  <img src="Images/foto4.jpeg" alt="">
+  <div class="gallery-caption">"Growing, but still us."</div>
+</div>
+
+    </section>
+
+   <div class="modal" id="PhotoStory1">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closePhotoStory(1)">×</span>
+    <h2 style="color:#d4679f; margin-bottom:20px;">
+      Where it all began 🤍
+    </h2>
+    <p>
+Kenal pas awal smp, harusnya aku duduk sm ais karena janjian duduk sama dia tapi aku malah balik arah liat anak baru yang
+diem wkwk. Liatnya lucu aja dan reflek ngajak kenalan sekalian duduk situ. Dan dari situ juga kita ikut lomba dan dispen(bolos) bareng bareng
+    </p>
+    <p>
+    Middle school was such a fun era, I really miss those days, fr 💗
+    </p>
+  </div>
+</div>
+
+    <div class="modal" id="PhotoStory2">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closePhotoStory(2)">×</span>
+    <h2 style="color:#d4679f; margin-bottom:20px;">
+      Still my safe place 🤍
+    </h2>
+    <p>
+Udah banyak hal yang kamu lakukan buat aku agar aku bisa aman, nyaman, percaya diri lagi dan mau untuk hidup sampai sekarang.
+Semoga hal hal baik akan terus mengelilingi kamu ya. aku seneng ada kamu in my life
+    </p>
+    <p>
+      And till now, feeling itu ga pernah berubah.
+      You’re still my safest place, even from miles away.
+    </p>
+  </div>
+</div>
+
+<div class="modal" id="PhotoStory3">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closePhotoStory(3)">×</span>
+    <h2 style="color:#d4679f; margin-bottom:20px;">
+      Distance didn't change us
+    </h2>
+    <p>
+Even kita sekarang berjauhan, but don't forget i'll always right here ketika kamu butuh tempat pulang, tempat curhat dll
+I'll try my best for u
+    </p>
+    <p>
+Love u from far far away
+    </p>
+  </div>
+</div>
+
+<div class="modal" id="PhotoStory4">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closePhotoStory(4)">×</span>
+    <h2 style="color:#d4679f; margin-bottom:20px;">
+      Growing but still us
+    </h2>
+    <p>
+Terus bareng bareng ya sampe tua nanti, sampe dah pada nikah punya anak wkwk. Tetep jadi my bestfriend till the endingnya
+Meskipun ga tumbuh bareng di tempat yg sama, but i'll always support u from here
+    </p>
+    <p>
+Thanks for all ur hard work this year!! Happy birthday sweetie
+    </p>
+  </div>
+</div>
+
+    <!-- Closing Section -->
+    <section class="section" id="closing">
+        <div class="container">
+            <h2>Until We Meet Again 🫶</h2>
+            <div class="letter">
+                <p>Hai hehe... i'm sorry suratnya masih dalam bentuk yg seperti ini ya. surat fisiknya bakal nyusul sama hadiahnya so tungguin ya.</p>
+                
+                <p>First of all, aku mau say happy birthday to u again hehe. Aku pribadi sedih ga bisa hadir disitu buat ngerayainnya sama kamu, but i hope u can see me being with u to celebrate ur birthday with those cakes and this letter for u.</p>
+                
+                <p>Second, u're the best human i've ever met, no one gonna replace ur position in my heart. Love u so muach. Aku selalu seneng dengan perlakuanmu ke aku.</p>
+                
+                <p>Ketika aku lg di fase fase yang buat aku hampir selalu nyerah dengan kehidupanku ini, u always be there for me. Disaat aku juga lagi ngerasa ngestuck, dan butuh motivasi untuk bergerak, u always be the first reason for me buat aku untuk gerak dan ya biar bisa jalan berdua bareng kamu, bisa kemana aja tanpa halangan, bisa ketemu kmu tanpa mikir ini itu dan bisa balas budi atas semua hal yg kmu lakukan.</p>
+                
+                <p>Kmu bukan tipe yg bakal judge dulu ketika ada masalah nimpa aku, kmu bukan tipe org yg mau sok nyelesein masalah. Kmu tipe org yg mau dengerin dulu ceritanya dan baru mau kasi saran dll ketika aku nanya. Kmu juga selalu berhasil nenangin aku dalam keadaan kmu sibuk atau hal lainnya. Lowkey, all of that meant everything to me.</p>
+                
+                <p>Klo kmu nanya moment apa yg paling aku inget, there are 2 conditions yg aku inget banget. Ketika aku bener bener mau nyerah dan hilang dari semua orang even pacarku sendiri, kmu ada disana riwa riwi buat sw gmn cara lacak seseorang dll. Kmu khawatir banget sm aku pdhl itu tuh udh malem posisinya dan aku sangat sanagat ngerepotin kamu, jujur ga enak karena harusnya jamnya org tidur malah buat kamu khawatir.</p>
+                
+                <p>Moment kecil lainnya ketika kmu berhasil menyadarkan aku dari bunuh diri dan juga kmu selalu bantu aku pas ya yg sama mantanku itu walau endingnya bajingan sih tp aku tetep berterima kasih.</p>
+                
+                <p>Moment kedua, ketika first time kmu baru tau ttg ceritaku yg sama anak itu. Kmu bener bener kecewa sama anak itu dan bener bener emosi banget. Aku yg selama ini mendem, dan akhirnya bisa buka cerita ke kmu as orang terpercaya ku jadi sedih bgt dan seneng bgt kmu bisa menelaah mana yg bener dan yg salah.</p>
+                
+                <p>Dan klo kmu nanya apakah ada suatu kejadian yg bikin aku terinspirasi? jawabannya mungkin ada. Aku liat kamu tu jarang bgt cerita sm aku ttg suatu masalah yg kmu hadapi karena kamu ketika menghadapi masalah ya tidur atau sibuk dgn suatu hal dan kmu ga cerita ke org lain ttg apa yg kamu hadapi sampe itu akhirnya selesai. Itu buat aku mikir dan yap "iya juga ya, tiap org emg ada aja masalahnya no need cerita ke org untuk masalah sepele" dan jujurrrr aku pengen bgt jd kaya kamu yg sibuk ini itu sampe jadi mentor renang dll.</p>
+                
+                <p>Karena aku sendiri disini ngestuck, aku tau bakatku apa tp aku ga berhasil ngembanginnya atau aku gatau jalannya untuk mengembangkan ini bakat tuh gimana. I'm proud of u ta udah berhasil terbang tinggi, tunggu aku juga ya.</p>
+                
+                <p>Kmu juga ngajarin, kalo misal it's okay to take time, as long as i don't give up with this life. Kmu juga sering bgt bikin aku percaya lg sama diriku sendiri. U made me feel seen, and that's something i'll always be grateful for.</p>
+                
+                <p>Skrg aku mau berjuang buat sempro dan magangku biar keterima kerja di tempat magang and thanks ya kmu udah jadi segalanya buat kehidupanku. U're my lifesaver.</p>
+                
+                <p style="margin-top: 30px; font-weight: 600;">thank u for being you. thank you for inspiring me without trying. Thank u for always being there, in ways u might never notice before.</p>
+                
+                <p style="margin-top: 30px; font-weight: 600; text-align: center; font-size: 1.2rem; color: #d4679f;">And one more time, I love u, i'm proud of u and i'll always be 💗</p>
+                
+                <p style="margin-top: 40px; text-align: center; font-style: italic;">See you soon ✨</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Made with love, from afar. 💌
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal" id="modal1">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal(1)">×</span>
+            <h2 style="color: #d4679f; margin-bottom: 20px;">💝 For You</h2>
+            <p>Hai Love, how are u feeling today? are u happy? i hope u always happy.</p>
+            <p>Happy level up beb 🪼 i hope in this age everything that u need and want will be come true a.s.a.p.</p>
+            <p>and also i'm sorry for my little surprise like this, but i hope u like it.</p>
+            <p style="font-weight: 600; margin-top: 20px;">Love u my lovee 💗</p>
+        </div>
+    </div>
+
+    <div class="modal" id="modal2">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal(2)">×</span>
+            <h2 style="color: #d4679f; margin-bottom: 20px;">Apakah kuenya sudah diterima? Semoga cocok di lidah kamu yaa 🧁💗</h2>
+    </div>
+    </div>
+
+    <div class="modal" id="modal3">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal(3)">×</span>
+            <h2 style="color: #d4679f; margin-bottom: 20px;">💌 A Letter for You</h2>
+            <p style="font-style: italic;">Scroll down to the last section to read the full letter! 🫶</p>
+        </div>
+    </div>
+
+    <script>
+        let isDarkMode = false;
+        
+        function openPhotoStory(num){
+    document.getElementById("PhotoStory" + num).classList.add("active");
+}
+
+function closePhotoStory(num){
+    document.getElementById("PhotoStory" + num).classList.remove("active");
+}
+
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode');
+            document.querySelector('.toggle').textContent = isDarkMode ? '☀️' : '🌙';
+        }
+   
+        function openGift(num) {
+            createConfetti();
+            document.getElementById('modal' + num).classList.add('active');
+        }
+        
+        function closeModal(num) {
+            document.getElementById('modal' + num).classList.remove('active');
+        }
+        
+        function createConfetti() {
+            const colors = ['#ff9ec7', '#d4b5ff', '#b5e5ff', '#ffe5b5', '#c4f5d4'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+        
+        function blowCandle() {
+            const countdownEl = document.getElementById('countdown');
+            let count = 3;
+            
+            const interval = setInterval(() => {
+                if (count > 0) {
+                    countdownEl.textContent = count;
+                    count--;
+                } else {
+                    countdownEl.textContent = '🎉';
+                    document.getElementById('candles').classList.add('blown');
+                    document.body.style.background = 'linear-gradient(135deg, #fff5e6 0%, #ffe6f0 50%, #f0e6ff 100%)';
+                    createConfetti();
+                    clearInterval(interval);
+                    
+                    setTimeout(() => {
+                        countdownEl.textContent = '';
+                    }, 2000);
+                }
+            }, 1000);
+        }
+        
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+    const music = document.getElementById("bgMusic");
+    let musicPlaying = false;
+
+    function scrollToSurprise() {
+        document.getElementById('surprise')
+            .scrollIntoView({ behavior: 'smooth' });
+
+    if (!musicPlaying) {
+        music.currentTime = 15; // mulai lagu
+        music.play();
+        musicPlaying = true;
+
+        stopMusicAt(250); // ⛔ stop lagu
+        }
+    }
+    function stopMusicAt(seconds){
+    const music = document.getElementById("bgMusic");
+
+    const checker = setInterval(() => {
+        if (music.currentTime >= seconds) {
+            music.pause();
+            clearInterval(checker);
+        }
+    }, 500);
+}
+
+</script>
+</body>
+</html>
